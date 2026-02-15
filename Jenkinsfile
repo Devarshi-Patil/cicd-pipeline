@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone Repository') {
             steps {
-                // Use GitHub credentials
+                // Use GitHub credentials (if private)
                 git credentialsId: 'github-creds', 
                     url: 'https://github.com/Devarshi-Patil/cicd-pipeline.git', 
                     branch: 'main'
@@ -15,18 +15,18 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo "Building Docker Image..."
-                sh 'docker build -t attractive-site .'
+                bat 'docker build -t attractive-site .'
             }
         }
 
         stage('Run Docker Container') {
             steps {
                 echo "Stopping old container if exists..."
-                sh 'docker stop attractive-site || true'
-                sh 'docker rm attractive-site || true'
+                bat 'docker stop attractive-site || exit 0'
+                bat 'docker rm attractive-site || exit 0'
 
                 echo "Running new container..."
-                sh 'docker run -d -p 8080:80 --name attractive-site attractive-site'
+                bat 'docker run -d -p 8080:80 --name attractive-site attractive-site'
             }
         }
     }
