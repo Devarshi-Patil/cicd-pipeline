@@ -26,14 +26,14 @@ pipeline {
                 bat 'docker rm attractive-site || exit 0'
 
                 echo "Running new container..."
-                bat 'docker run -d -p 8080:80 --name attractive-site attractive-site'
+                bat 'docker run -d -p 9090:80 --name attractive-site attractive-site'
             }
         }
     }
 
     post {
         success {
-            echo "🎉 Pipeline completed successfully!"
+            echo "🎉 Pipeline completed successfully!"  
         }
         failure {
             echo "❌ Pipeline failed!"
